@@ -1,0 +1,379 @@
+{
+  "COHORT_CATEGORIES": [
+    {
+      "id": "cardiovascular",
+      "name": "Cardiovascular",
+      "color": "#EF4444",
+      "description": "Heart disease, hypertension, arrhythmias"
+    },
+    {
+      "id": "endocrine",
+      "name": "Endocrine",
+      "color": "#F59E0B",
+      "description": "Diabetes, thyroid disorders, metabolic conditions"
+    },
+    {
+      "id": "respiratory",
+      "name": "Respiratory",
+      "color": "#3B82F6",
+      "description": "COPD, asthma, pulmonary conditions"
+    },
+    {
+      "id": "neurological",
+      "name": "Neurological",
+      "color": "#8B5CF6",
+      "description": "Stroke, dementia, neurological disorders"
+    },
+    {
+      "id": "oncology",
+      "name": "Oncology",
+      "color": "#EC4899",
+      "description": "Cancer care and survivorship"
+    },
+    {
+      "id": "renal",
+      "name": "Renal",
+      "color": "#10B981",
+      "description": "Kidney disease, dialysis, transplant"
+    }
+  ],
+  "MEDICAL_COHORTS": [
+    {
+      "id": "COHORT-CV-001",
+      "name": "High-Risk Heart Failure",
+      "category": "cardiovascular",
+      "description": "Patients with HFrEF and multiple readmissions",
+      "patientCount": 247,
+      "avgRiskScore": 78.4,
+      "riskDistribution": {
+        "critical": 45,
+        "high": 89,
+        "medium": 78,
+        "low": 35
+      },
+      "primaryOutcome": "30-day readmission",
+      "outcomeRate": 18.2,
+      "targetRate": 12.0,
+      "interventions": [
+        "Remote monitoring",
+        "Medication optimization",
+        "Care coordination"
+      ],
+      "keyMetrics": {
+        "mortalityRisk": 23.4,
+        "avgLOS": 7.2,
+        "costPerPatient": 45600,
+        "qualityScore": 3.8
+      },
+      "demographics": {
+        "avgAge": 71.3,
+        "malePercent": 58.2,
+        "comorbidities": ["Diabetes", "CKD", "Hypertension"]
+      },
+      "trend": "improving",
+      "lastUpdated": "2025-09-06 19:55:12",
+      "physician": "Dr. Sarah Chen",
+      "facility": "Johns Hopkins Hospital",
+      "status": "active",
+      "enrollmentPeriod": "2024-01-15 to 2024-12-31",
+      "followupDuration": "12 months"
+    },
+    {
+      "id": "COHORT-DM-002",
+      "name": "Uncontrolled Diabetes T2",
+      "category": "endocrine",
+      "description": "T2DM patients with HbA1c > 9% and complications",
+      "patientCount": 189,
+      "avgRiskScore": 71.6,
+      "riskDistribution": {
+        "critical": 23,
+        "high": 67,
+        "medium": 89,
+        "low": 10
+      },
+      "primaryOutcome": "HbA1c reduction",
+      "outcomeRate": 8.9,
+      "targetRate": 7.5,
+      "interventions": [
+        "CGM implementation",
+        "Diabetes education",
+        "Lifestyle counseling"
+      ],
+      "keyMetrics": {
+        "mortalityRisk": 12.7,
+        "avgLOS": 4.8,
+        "costPerPatient": 28900,
+        "qualityScore": 4.1
+      },
+      "demographics": {
+        "avgAge": 58.7,
+        "malePercent": 52.4,
+        "comorbidities": ["Hypertension", "Obesity", "Neuropathy"]
+      },
+      "trend": "stable",
+      "lastUpdated": "2025-09-06 19:52:34",
+      "physician": "Dr. Michael Rodriguez",
+      "facility": "Mayo Clinic",
+      "status": "active",
+      "enrollmentPeriod": "2024-03-01 to 2024-11-30",
+      "followupDuration": "9 months"
+    },
+    {
+      "id": "COHORT-COPD-003",
+      "name": "Severe COPD Exacerbation",
+      "category": "respiratory",
+      "description": "COPD patients with frequent hospitalizations",
+      "patientCount": 134,
+      "avgRiskScore": 82.1,
+      "riskDistribution": {
+        "critical": 67,
+        "high": 45,
+        "medium": 18,
+        "low": 4
+      },
+      "primaryOutcome": "Exacerbation rate",
+      "outcomeRate": 3.2,
+      "targetRate": 2.0,
+      "interventions": [
+        "Pulmonary rehabilitation",
+        "Home oxygen therapy",
+        "Medication adherence"
+      ],
+      "keyMetrics": {
+        "mortalityRisk": 31.2,
+        "avgLOS": 8.9,
+        "costPerPatient": 52400,
+        "qualityScore": 3.4
+      },
+      "demographics": {
+        "avgAge": 68.9,
+        "malePercent": 61.2,
+        "comorbidities": ["Heart failure", "Anxiety", "Osteoporosis"]
+      },
+      "trend": "deteriorating",
+      "lastUpdated": "2025-09-06 19:48:17",
+      "physician": "Dr. Emily Wang",
+      "facility": "Cleveland Clinic",
+      "status": "active",
+      "enrollmentPeriod": "2024-02-15 to 2025-01-31",
+      "followupDuration": "12 months"
+    },
+    {
+      "id": "COHORT-STROKE-004",
+      "name": "Post-Acute Stroke Recovery",
+      "category": "neurological",
+      "description": "Stroke survivors in rehabilitation phase",
+      "patientCount": 98,
+      "avgRiskScore": 65.3,
+      "riskDistribution": {
+        "critical": 12,
+        "high": 34,
+        "medium": 38,
+        "low": 14
+      },
+      "primaryOutcome": "Functional independence",
+      "outcomeRate": 67.3,
+      "targetRate": 75.0,
+      "interventions": [
+        "Physical therapy",
+        "Speech therapy",
+        "Occupational therapy"
+      ],
+      "keyMetrics": {
+        "mortalityRisk": 8.9,
+        "avgLOS": 12.4,
+        "costPerPatient": 67800,
+        "qualityScore": 4.3
+      },
+      "demographics": {
+        "avgAge": 72.1,
+        "malePercent": 54.1,
+        "comorbidities": ["Hypertension", "Atrial fibrillation", "Diabetes"]
+      },
+      "trend": "improving",
+      "lastUpdated": "2025-09-06 19:45:23",
+      "physician": "Dr. James Liu",
+      "facility": "Mass General",
+      "status": "active",
+      "enrollmentPeriod": "2024-01-01 to 2024-12-31",
+      "followupDuration": "24 months"
+    },
+    {
+      "id": "COHORT-ONCO-005",
+      "name": "Cancer Survivorship Care",
+      "category": "oncology",
+      "description": "Post-treatment cancer survivors monitoring",
+      "patientCount": 156,
+      "avgRiskScore": 43.7,
+      "riskDistribution": {
+        "critical": 8,
+        "high": 23,
+        "medium": 67,
+        "low": 58
+      },
+      "primaryOutcome": "Recurrence detection",
+      "outcomeRate": 8.7,
+      "targetRate": 5.0,
+      "interventions": [
+        "Surveillance imaging",
+        "Biomarker monitoring",
+        "Survivorship planning"
+      ],
+      "keyMetrics": {
+        "mortalityRisk": 11.4,
+        "avgLOS": 3.2,
+        "costPerPatient": 34500,
+        "qualityScore": 4.6
+      },
+      "demographics": {
+        "avgAge": 64.7,
+        "malePercent": 48.7,
+        "comorbidities": ["Fatigue", "Neuropathy", "Anxiety"]
+      },
+      "trend": "stable",
+      "lastUpdated": "2025-09-06 19:41:55",
+      "physician": "Dr. Anna Patel",
+      "facility": "MD Anderson",
+      "status": "recruiting",
+      "enrollmentPeriod": "2024-06-01 to 2025-05-31",
+      "followupDuration": "60 months"
+    },
+    {
+      "id": "COHORT-CKD-006",
+      "name": "Advanced Chronic Kidney Disease",
+      "category": "renal",
+      "description": "Stage 4-5 CKD patients pre-dialysis",
+      "patientCount": 87,
+      "avgRiskScore": 74.8,
+      "riskDistribution": {
+        "critical": 34,
+        "high": 28,
+        "medium": 19,
+        "low": 6
+      },
+      "primaryOutcome": "Dialysis initiation",
+      "outcomeRate": 34.5,
+      "targetRate": 25.0,
+      "interventions": [
+        "Nephrology consultation",
+        "Vascular access planning",
+        "Patient education"
+      ],
+      "keyMetrics": {
+        "mortalityRisk": 28.7,
+        "avgLOS": 6.8,
+        "costPerPatient": 78900,
+        "qualityScore": 3.9
+      },
+      "demographics": {
+        "avgAge": 66.4,
+        "malePercent": 59.8,
+        "comorbidities": ["Diabetes", "Hypertension", "Anemia"]
+      },
+      "trend": "stable",
+      "lastUpdated": "2025-09-06 19:39:42",
+      "physician": "Dr. Lisa Thompson",
+      "facility": "University Hospital",
+      "status": "active",
+      "enrollmentPeriod": "2024-04-01 to 2025-03-31",
+      "followupDuration": "18 months"
+    }
+  ],
+  "COHORT_PERFORMANCE_DATA": [
+    {
+      "month": "Jan 2024",
+      "totalPatients": 856,
+      "avgRiskScore": 68.2,
+      "interventions": 234,
+      "outcomes": 82.1
+    },
+    {
+      "month": "Feb 2024",
+      "totalPatients": 923,
+      "avgRiskScore": 66.8,
+      "interventions": 267,
+      "outcomes": 83.4
+    },
+    {
+      "month": "Mar 2024",
+      "totalPatients": 987,
+      "avgRiskScore": 65.3,
+      "interventions": 298,
+      "outcomes": 84.7
+    },
+    {
+      "month": "Apr 2024",
+      "totalPatients": 1045,
+      "avgRiskScore": 64.1,
+      "interventions": 312,
+      "outcomes": 85.3
+    },
+    {
+      "month": "May 2024",
+      "totalPatients": 1089,
+      "avgRiskScore": 62.9,
+      "interventions": 334,
+      "outcomes": 86.1
+    },
+    {
+      "month": "Jun 2024",
+      "totalPatients": 1134,
+      "avgRiskScore": 61.4,
+      "interventions": 356,
+      "outcomes": 87.2
+    },
+    {
+      "month": "Jul 2024",
+      "totalPatients": 1178,
+      "avgRiskScore": 60.8,
+      "interventions": 378,
+      "outcomes": 87.9
+    },
+    {
+      "month": "Aug 2024",
+      "totalPatients": 1223,
+      "avgRiskScore": 59.7,
+      "interventions": 401,
+      "outcomes": 88.4
+    },
+    {
+      "month": "Sep 2024",
+      "totalPatients": 1267,
+      "avgRiskScore": 58.9,
+      "interventions": 423,
+      "outcomes": 89.1
+    }
+  ],
+  "INTERVENTION_OUTCOMES": [
+    {
+      "intervention": "Remote Monitoring",
+      "cohorts": 4,
+      "avgImprovement": 23.4,
+      "costEffectiveness": 89.2
+    },
+    {
+      "intervention": "Medication Optimization",
+      "cohorts": 6,
+      "avgImprovement": 19.7,
+      "costEffectiveness": 92.1
+    },
+    {
+      "intervention": "Care Coordination",
+      "cohorts": 5,
+      "avgImprovement": 31.2,
+      "costEffectiveness": 85.7
+    },
+    {
+      "intervention": "Patient Education",
+      "cohorts": 4,
+      "avgImprovement": 27.8,
+      "costEffectiveness": 94.3
+    },
+    {
+      "intervention": "Lifestyle Counseling",
+      "cohorts": 3,
+      "avgImprovement": 15.9,
+      "costEffectiveness": 78.9
+    }
+  ]
+}

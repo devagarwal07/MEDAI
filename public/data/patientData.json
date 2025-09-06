@@ -1,0 +1,361 @@
+{
+  "PATIENT_COHORT_ENHANCED": [
+    {
+      "id": "PT-2024-001",
+      "name": "Sarah Johnson",
+      "age": 67,
+      "gender": "Female",
+      "condition": "Heart Failure",
+      "primaryDiagnosis": "Chronic Heart Failure with Reduced Ejection Fraction",
+      "riskScore": 91.3,
+      "riskLevel": "critical",
+      "riskTrend": "deteriorating",
+      "lastVitals": "45 minutes ago",
+      "nextAppt": "Today 2:30 PM",
+      "alerts": 4,
+      "vitalSigns": {
+        "heartRate": 110,
+        "bloodPressure": "160/95",
+        "oxygenSat": 88,
+        "temperature": 37.8,
+        "respiratoryRate": 28
+      },
+      "medications": [
+        "Lisinopril",
+        "Metoprolol",
+        "Furosemide",
+        "Spironolactone"
+      ],
+      "recentLabs": {
+        "bnp": 1250,
+        "creatinine": 1.8,
+        "sodium": 132,
+        "hemoglobin": 10.2
+      },
+      "admissionRisk": 85.2,
+      "location": "ICU - Room 204",
+      "physician": "Dr. Michael Chen"
+    },
+    {
+      "id": "PT-2024-002",
+      "name": "David Wilson",
+      "age": 59,
+      "gender": "Male",
+      "condition": "COPD Exacerbation",
+      "primaryDiagnosis": "Chronic Obstructive Pulmonary Disease with Acute Exacerbation",
+      "riskScore": 87.6,
+      "riskLevel": "critical",
+      "riskTrend": "deteriorating",
+      "lastVitals": "20 minutes ago",
+      "nextAppt": "Today 10:00 AM",
+      "alerts": 3,
+      "vitalSigns": {
+        "heartRate": 125,
+        "bloodPressure": "145/88",
+        "oxygenSat": 85,
+        "temperature": 38.2,
+        "respiratoryRate": 32
+      },
+      "medications": ["Albuterol", "Prednisone", "Azithromycin", "Oxygen"],
+      "recentLabs": {
+        "wbc": 15.2,
+        "pco2": 55,
+        "ph": 7.32,
+        "lactate": 2.8
+      },
+      "admissionRisk": 78.9,
+      "location": "Pulmonary Ward - Room 315",
+      "physician": "Dr. Emily Rodriguez"
+    },
+    {
+      "id": "PT-2024-003",
+      "name": "Michael Chen",
+      "age": 54,
+      "gender": "Male",
+      "condition": "Type 2 Diabetes",
+      "primaryDiagnosis": "Type 2 Diabetes Mellitus with Diabetic Nephropathy",
+      "riskScore": 72.4,
+      "riskLevel": "high",
+      "riskTrend": "stable",
+      "lastVitals": "1 hour ago",
+      "nextAppt": "Tomorrow 9:00 AM",
+      "alerts": 1,
+      "vitalSigns": {
+        "heartRate": 88,
+        "bloodPressure": "142/85",
+        "oxygenSat": 97,
+        "temperature": 36.8,
+        "respiratoryRate": 18
+      },
+      "medications": ["Metformin", "Insulin", "Lisinopril", "Atorvastatin"],
+      "recentLabs": {
+        "hba1c": 8.9,
+        "glucose": 285,
+        "creatinine": 1.6,
+        "microalbumin": 145
+      },
+      "admissionRisk": 34.7,
+      "location": "Endocrine Clinic",
+      "physician": "Dr. Sarah Kim"
+    },
+    {
+      "id": "PT-2024-004",
+      "name": "Maria Rodriguez",
+      "age": 45,
+      "gender": "Female",
+      "condition": "Hypertensive Crisis",
+      "primaryDiagnosis": "Hypertensive Emergency with End-Organ Damage",
+      "riskScore": 68.9,
+      "riskLevel": "high",
+      "riskTrend": "improving",
+      "lastVitals": "30 minutes ago",
+      "nextAppt": "Today 4:00 PM",
+      "alerts": 2,
+      "vitalSigns": {
+        "heartRate": 95,
+        "bloodPressure": "185/110",
+        "oxygenSat": 96,
+        "temperature": 37.1,
+        "respiratoryRate": 22
+      },
+      "medications": ["Nicardipine", "Labetalol", "Hydralazine"],
+      "recentLabs": {
+        "troponin": 0.08,
+        "creatinine": 1.4,
+        "urea": 45,
+        "ldh": 320
+      },
+      "admissionRisk": 45.3,
+      "location": "Emergency Department",
+      "physician": "Dr. James Liu"
+    },
+    {
+      "id": "PT-2024-005",
+      "name": "Jennifer Kim",
+      "age": 38,
+      "gender": "Female",
+      "condition": "Type 1 Diabetes",
+      "primaryDiagnosis": "Type 1 Diabetes Mellitus with Good Control",
+      "riskScore": 28.7,
+      "riskLevel": "low",
+      "riskTrend": "stable",
+      "lastVitals": "3 hours ago",
+      "nextAppt": "Next week",
+      "alerts": 0,
+      "vitalSigns": {
+        "heartRate": 72,
+        "bloodPressure": "118/76",
+        "oxygenSat": 99,
+        "temperature": 36.6,
+        "respiratoryRate": 16
+      },
+      "medications": ["Insulin Pump", "Continuous Glucose Monitor"],
+      "recentLabs": {
+        "hba1c": 6.8,
+        "glucose": 145,
+        "ketones": "Negative",
+        "c_peptide": "<0.1"
+      },
+      "admissionRisk": 8.4,
+      "location": "Outpatient Clinic",
+      "physician": "Dr. Anna Patel"
+    }
+  ],
+  "ENHANCED_RISK_TREND_DATA": [
+    {
+      "day": "Day -30",
+      "risk": 12.4,
+      "vitals": 98,
+      "labs": 95,
+      "medication": 94,
+      "symptoms": 2,
+      "physiologic": 96,
+      "social": 89
+    },
+    {
+      "day": "Day -25",
+      "risk": 15.8,
+      "vitals": 97,
+      "labs": 93,
+      "medication": 96,
+      "symptoms": 3,
+      "physiologic": 94,
+      "social": 91
+    },
+    {
+      "day": "Day -20",
+      "risk": 22.1,
+      "vitals": 94,
+      "labs": 89,
+      "medication": 91,
+      "symptoms": 4,
+      "physiologic": 91,
+      "social": 88
+    },
+    {
+      "day": "Day -15",
+      "risk": 31.6,
+      "vitals": 91,
+      "labs": 85,
+      "medication": 87,
+      "symptoms": 6,
+      "physiologic": 87,
+      "social": 85
+    },
+    {
+      "day": "Day -10",
+      "risk": 44.2,
+      "vitals": 87,
+      "labs": 82,
+      "medication": 83,
+      "symptoms": 8,
+      "physiologic": 82,
+      "social": 80
+    },
+    {
+      "day": "Day -5",
+      "risk": 58.7,
+      "vitals": 83,
+      "labs": 78,
+      "medication": 79,
+      "symptoms": 12,
+      "physiologic": 78,
+      "social": 76
+    },
+    {
+      "day": "Today",
+      "risk": 73.4,
+      "vitals": 78,
+      "labs": 74,
+      "medication": 75,
+      "symptoms": 15,
+      "physiologic": 74,
+      "social": 72
+    },
+    {
+      "day": "Day +5",
+      "risk": 82.1,
+      "vitals": 74,
+      "labs": 71,
+      "medication": 72,
+      "symptoms": 18,
+      "physiologic": 71,
+      "social": 69
+    },
+    {
+      "day": "Day +10",
+      "risk": 87.9,
+      "vitals": 71,
+      "labs": 68,
+      "medication": 69,
+      "symptoms": 21,
+      "physiologic": 68,
+      "social": 66
+    },
+    {
+      "day": "Day +15",
+      "risk": 91.3,
+      "vitals": 68,
+      "labs": 65,
+      "medication": 66,
+      "symptoms": 24,
+      "physiologic": 65,
+      "social": 63
+    }
+  ],
+  "VITAL_SIGNS_DATA": [
+    {
+      "time": "00:00",
+      "heartRate": 72,
+      "systolic": 120,
+      "diastolic": 80,
+      "oxygenSat": 98,
+      "temp": 36.8
+    },
+    {
+      "time": "04:00",
+      "heartRate": 68,
+      "systolic": 115,
+      "diastolic": 78,
+      "oxygenSat": 99,
+      "temp": 36.6
+    },
+    {
+      "time": "08:00",
+      "heartRate": 78,
+      "systolic": 125,
+      "diastolic": 82,
+      "oxygenSat": 97,
+      "temp": 37.1
+    },
+    {
+      "time": "12:00",
+      "heartRate": 85,
+      "systolic": 135,
+      "diastolic": 88,
+      "oxygenSat": 96,
+      "temp": 37.3
+    },
+    {
+      "time": "16:00",
+      "heartRate": 92,
+      "systolic": 145,
+      "diastolic": 92,
+      "oxygenSat": 94,
+      "temp": 37.8
+    },
+    {
+      "time": "20:00",
+      "heartRate": 88,
+      "systolic": 140,
+      "diastolic": 90,
+      "oxygenSat": 95,
+      "temp": 37.6
+    },
+    {
+      "time": "24:00",
+      "heartRate": 82,
+      "systolic": 130,
+      "diastolic": 85,
+      "oxygenSat": 96,
+      "temp": 37.2
+    }
+  ],
+  "LAB_VALUES_DATA": [
+    {
+      "date": "Week -4",
+      "creatinine": 1.2,
+      "bnp": 450,
+      "hba1c": 7.8,
+      "troponin": 0.02
+    },
+    {
+      "date": "Week -3",
+      "creatinine": 1.4,
+      "bnp": 620,
+      "hba1c": 8.1,
+      "troponin": 0.03
+    },
+    {
+      "date": "Week -2",
+      "creatinine": 1.6,
+      "bnp": 850,
+      "hba1c": 8.4,
+      "troponin": 0.04
+    },
+    {
+      "date": "Week -1",
+      "creatinine": 1.7,
+      "bnp": 1050,
+      "hba1c": 8.7,
+      "troponin": 0.06
+    },
+    {
+      "date": "Today",
+      "creatinine": 1.8,
+      "bnp": 1250,
+      "hba1c": 8.9,
+      "troponin": 0.08
+    }
+  ]
+}
