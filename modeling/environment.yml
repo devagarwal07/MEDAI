@@ -1,0 +1,7 @@
+name: welldoc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=2.1
+  - scikit-learn=1.5

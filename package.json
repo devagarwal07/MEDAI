@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "train-model": "python modeling/train_evaluate.py",
+    "train-model:conda": "conda run -n welldoc python modeling/train_evaluate.py"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.0",

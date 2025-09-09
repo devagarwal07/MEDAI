@@ -1,0 +1,32 @@
+Risk Prediction Model — Clinician Explainer
+
+1) Prediction model approach
+- Objective: Estimate the probability that a patient will clinically deteriorate within the next 90 days.
+- Inputs (30–180 day context): The engine accepts patient demographics, vital signs, and recent labs from the most recent report within the last 30–180 days. When longitudinal values are available, simple aggregates (e.g., latest value, simple slope/trend, min/max) can be included; in the current deployment we primarily use the latest available snapshot.
+- Features: age; vitals (heart rate, respiratory rate, temperature, SpO2, systolic/diastolic BP); labs (BNP, creatinine, sodium, hemoglobin, WBC, pCO2, pH, lactate, HbA1c, glucose, microalbumin, troponin).
+- Normalization: Each feature is z‑scored around clinical anchor values (e.g., HR ~ 75 bpm, SpO2 ~ 97%). Missing fields are imputed to the anchor (neutral effect).
+- Model: Regularized logistic regression (linear model + sigmoid). Score z = Σ(wᵢ·xᵢ) + bias, probability = 1/(1+e^(−z)).
+- Output: 0–1 probability, mapped to risk bands (Low/Medium/High/Critical). Available for single patients or batches via the app/API.
+
+2) Evaluation metrics
+- AUROC: Discrimination across all thresholds (1.0 is perfect, 0.5 is chance). Computed from yTrue/yProb.
+- AUPRC: Precision–recall area, informative with class imbalance (higher is better).
+- Calibration: 10 probability bins with observed event rate vs. mean predicted probability (closer to y=x is better).
+- Confusion matrix: TP/TN/FP/FN at a selected threshold. Threshold selection can use Youden’s J (TPR−FPR) or task‑specific operating points.
+- Artifacts: Persisted metrics are served from public/model/metrics.json; on‑demand computation is available via POST /api/metrics.
+
+3) What drives the predictions (explainability)
+- Global importance (population level): Determined by model weights in public/model/weights.json.
+  • Positive weights (risk‑increasing): higher age, tachycardia (↑HR), tachypnea (↑RR), fever (↑Temp), hypoxemia (↓SpO2), hypotension (↓SBP/DBP), renal dysfunction (↑creatinine), cardiac strain (↑BNP, ↑troponin), metabolic/respiratory acidosis (↓pH, ↑pCO2), elevated lactate, dysnatremia, anemia (↓Hb), leukocytosis (↑WBC), poor glycemic control (↑glucose, ↑HbA1c), microalbuminuria.
+  • Negative weights (protective): normal oxygenation, stable vitals, normal renal function/electrolytes, physiologic pH, normal lactate, normal hemoglobin.
+- Local explanations (patient level): For each patient the model shows per‑feature contributions (wᵢ·xᵢ). Positive contributions push risk up; negative contributions pull risk down. The UI lists the top drivers with clinician notes (e.g., “Low SpO2 and high HR are the primary drivers of elevated risk”).
+- Actions: Based on risk band and drivers, the app suggests next steps (e.g., confirm abnormal vitals, repeat labs, medication review, escalation criteria).
+
+Clinical summary (at a glance)
+- Uses the latest vitals/labs snapshot from the past 30–180 days (trends used when available) to estimate 90‑day deterioration risk.
+- Performance tracked with AUROC/AUPRC, calibration, and a confusion matrix at a configurable threshold.
+- Explanations show which factors increased vs. decreased the risk for the specific patient, and typical high‑impact drivers include low SpO2, tachycardia, hypotension, ↑creatinine, ↑BNP, acidosis, and ↑lactate.
+
+Notes & limitations
+- This is an assistive tool; use with clinical judgment. Data quality (missing or out‑of‑range values) can affect predictions; the system validates inputs and flags issues.
+- Thresholds and actions should be adapted to local practice and patient population.

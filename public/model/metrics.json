@@ -1,0 +1,103 @@
+{
+  "auroc": 1.0,
+  "auprc": 1.0,
+  "calibration": [
+    {
+      "bin": [
+        0.0,
+        0.1
+      ],
+      "meanProb": 0.0,
+      "eventRate": 0.0,
+      "n": 0
+    },
+    {
+      "bin": [
+        0.1,
+        0.2
+      ],
+      "meanProb": 0.15045176220036152,
+      "eventRate": 0.0,
+      "n": 1
+    },
+    {
+      "bin": [
+        0.2,
+        0.3
+      ],
+      "meanProb": 0.0,
+      "eventRate": 0.0,
+      "n": 0
+    },
+    {
+      "bin": [
+        0.3,
+        0.4
+      ],
+      "meanProb": 0.0,
+      "eventRate": 0.0,
+      "n": 0
+    },
+    {
+      "bin": [
+        0.4,
+        0.5
+      ],
+      "meanProb": 0.0,
+      "eventRate": 0.0,
+      "n": 0
+    },
+    {
+      "bin": [
+        0.5,
+        0.6
+      ],
+      "meanProb": 0.0,
+      "eventRate": 0.0,
+      "n": 0
+    },
+    {
+      "bin": [
+        0.6,
+        0.7
+      ],
+      "meanProb": 0.0,
+      "eventRate": 0.0,
+      "n": 0
+    },
+    {
+      "bin": [
+        0.7,
+        0.8
+      ],
+      "meanProb": 0.0,
+      "eventRate": 0.0,
+      "n": 0
+    },
+    {
+      "bin": [
+        0.8,
+        0.9
+      ],
+      "meanProb": 0.0,
+      "eventRate": 0.0,
+      "n": 0
+    },
+    {
+      "bin": [
+        0.9,
+        1.0
+      ],
+      "meanProb": 0.9623826107577097,
+      "eventRate": 1.0,
+      "n": 4
+    }
+  ],
+  "confusionMatrix": {
+    "tp": 4,
+    "tn": 1,
+    "fp": 0,
+    "fn": 0
+  },
+  "updatedAt": "2025-09-09T06:33:33.805690Z"
+}

@@ -447,6 +447,8 @@ const RiskAssessment = () => {
   const [activeView, setActiveView] = useState("prediction");
   const [assessmentRunning, setAssessmentRunning] = useState(false);
   const [showAdvancedMetrics, setShowAdvancedMetrics] = useState(false);
+  const [prediction, setPrediction] = useState<any>(null);
+  const [apiError, setApiError] = useState<string | null>(null);
 
   // Real-time data simulation
   const [realTimeData, setRealTimeData] = useState({
@@ -468,7 +470,7 @@ const RiskAssessment = () => {
         highRiskAlerts: Math.max(
           0,
           prev.highRiskAlerts +
-            (Math.random() > 0.8 ? 1 : Math.random() > 0.6 ? -1 : 0)
+          (Math.random() > 0.8 ? 1 : Math.random() > 0.6 ? -1 : 0)
         ),
         interventionsTriggered:
           prev.interventionsTriggered + (Math.random() > 0.9 ? 1 : 0),
@@ -482,16 +484,30 @@ const RiskAssessment = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Run assessment simulation
+  // Run assessment: call Risk API using selected patient's id
   const runAssessment = async () => {
-    setAssessmentRunning(true);
-    // Simulate assessment processing
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    setAssessmentRunning(false);
-    setRealTimeData((prev) => ({
-      ...prev,
-      assessmentsToday: prev.assessmentsToday + 1,
-    }));
+    try {
+      setAssessmentRunning(true);
+      setApiError(null);
+      setPrediction(null);
+      const res = await fetch("/api/risk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ patientId: selectedPatient?.id }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || "Risk API failed");
+      const pred = data?.predictions?.[0] || null;
+      setPrediction(pred);
+      setRealTimeData((prev) => ({
+        ...prev,
+        assessmentsToday: prev.assessmentsToday + 1,
+      }));
+    } catch (e: any) {
+      setApiError(String(e?.message || e));
+    } finally {
+      setAssessmentRunning(false);
+    }
   };
 
   const getRiskLevel = (score: number) => {
@@ -575,13 +591,12 @@ const RiskAssessment = () => {
           )}
           {trend === "stable" && <Activity className="w-4 h-4 text-blue-400" />}
           <span
-            className={`font-medium ${
-              trend === "up"
+            className={`font-medium ${trend === "up"
                 ? "text-green-400"
                 : trend === "down"
-                ? "text-red-400"
-                : "text-blue-400"
-            }`}
+                  ? "text-red-400"
+                  : "text-blue-400"
+              }`}
           >
             {change}
           </span>
@@ -625,11 +640,10 @@ const RiskAssessment = () => {
                   <button
                     key={period.id}
                     onClick={() => setSelectedPeriod(period.id)}
-                    className={`px-4 py-2 text-sm rounded-lg transition-all duration-200 ${
-                      selectedPeriod === period.id
+                    className={`px-4 py-2 text-sm rounded-lg transition-all duration-200 ${selectedPeriod === period.id
                         ? "bg-red-600 text-white shadow-lg"
                         : "text-slate-400 hover:text-white hover:bg-slate-700/50"
-                    }`}
+                      }`}
                   >
                     {period.label}
                   </button>
@@ -653,6 +667,20 @@ const RiskAssessment = () => {
                   </>
                 )}
               </button>
+
+              <a
+                href="/risk-assessment/input"
+                className="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-xl transition-all duration-300 flex items-center gap-3 shadow-lg"
+              >
+                New Assessment
+              </a>
+
+              <a
+                href="/risk-assessment/upload"
+                className="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-xl transition-all duration-300 flex items-center gap-3 shadow-lg"
+              >
+                Upload Report
+              </a>
             </div>
           </div>
 
@@ -694,6 +722,24 @@ const RiskAssessment = () => {
 
         {/* Main Content */}
         <div className="p-6 space-y-8">
+          {/* Assessment Result */}
+          {(prediction || apiError) && (
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="bg-slate-800/60 border border-slate-700/30 rounded-2xl p-5">
+              <h2 className="font-semibold mb-2">Assessment Result</h2>
+              {apiError && <div className="text-red-400 text-sm mb-2">{apiError}</div>}
+              {prediction && (
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-sm text-slate-400">90-day risk</div>
+                    <div className="text-2xl font-bold" style={{ color: prediction?.riskLevel === 'critical' ? '#EF4444' : prediction?.riskLevel === 'high' ? '#F97316' : prediction?.riskLevel === 'medium' ? '#F59E0B' : '#10B981' }}>
+                      {(prediction.probability * 100).toFixed(1)}% ({prediction.riskLevel})
+                    </div>
+                  </div>
+                  <a href={`/patients/${encodeURIComponent(selectedPatient.id)}`} className="px-3 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm">View details</a>
+                </div>
+              )}
+            </motion.div>
+          )}
           {/* Key Performance Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <StatCard
@@ -754,11 +800,10 @@ const RiskAssessment = () => {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.1 }}
                       onClick={() => setSelectedPatient(patient)}
-                      className={`p-5 rounded-xl border cursor-pointer transition-all duration-300 ${
-                        selectedPatient.id === patient.id
+                      className={`p-5 rounded-xl border cursor-pointer transition-all duration-300 ${selectedPatient.id === patient.id
                           ? "bg-red-600/20 border-red-500/50 shadow-red-500/20"
                           : "bg-slate-700/30 border-slate-600/30 hover:border-slate-500/50"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-start justify-between mb-4">
                         <div>
@@ -1102,13 +1147,12 @@ const RiskAssessment = () => {
                             {factor.factor}
                           </span>
                           <div
-                            className={`px-2 py-1 rounded-full text-xs font-semibold ${
-                              factor.impact === "critical"
+                            className={`px-2 py-1 rounded-full text-xs font-semibold ${factor.impact === "critical"
                                 ? "bg-red-600/20 text-red-400"
                                 : factor.impact === "high"
-                                ? "bg-orange-600/20 text-orange-400"
-                                : "bg-yellow-600/20 text-yellow-400"
-                            }`}
+                                  ? "bg-orange-600/20 text-orange-400"
+                                  : "bg-yellow-600/20 text-yellow-400"
+                              }`}
                           >
                             {factor.impact.toUpperCase()}
                           </div>
@@ -1120,13 +1164,12 @@ const RiskAssessment = () => {
                               initial={{ width: 0 }}
                               animate={{ width: `${factor.weight * 100}%` }}
                               transition={{ duration: 1, delay: index * 0.1 }}
-                              className={`h-full rounded-full ${
-                                factor.impact === "critical"
+                              className={`h-full rounded-full ${factor.impact === "critical"
                                   ? "bg-red-400"
                                   : factor.impact === "high"
-                                  ? "bg-orange-400"
-                                  : "bg-yellow-400"
-                              }`}
+                                    ? "bg-orange-400"
+                                    : "bg-yellow-400"
+                                }`}
                             />
                           </div>
                           <span className="text-slate-400 text-sm min-w-[3rem]">

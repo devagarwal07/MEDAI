@@ -602,22 +602,20 @@ const MedicalCohorts = () => {
         animate={{ opacity: 1, scale: 1 }}
         whileHover={{ scale: 1.02 }}
         onClick={() => setSelectedCohort(cohort)}
-        className={`p-6 rounded-2xl border cursor-pointer transition-all duration-300 shadow-lg relative overflow-hidden ${
-          isSelected
+        className={`p-6 rounded-2xl border cursor-pointer transition-all duration-300 shadow-lg relative overflow-hidden ${isSelected
             ? "bg-blue-600/20 border-blue-500/50 shadow-blue-500/20"
             : "bg-slate-800/70 border-slate-700/40 hover:border-slate-600/60 hover:bg-slate-800/90"
-        }`}
+          }`}
       >
         {/* Status Indicator */}
         <div className="absolute top-4 right-4">
           <div
-            className={`px-2 py-1 rounded-full text-xs font-semibold ${
-              cohort.status === "active"
+            className={`px-2 py-1 rounded-full text-xs font-semibold ${cohort.status === "active"
                 ? "bg-green-600/20 text-green-400"
                 : cohort.status === "recruiting"
-                ? "bg-blue-600/20 text-blue-400"
-                : "bg-yellow-600/20 text-yellow-400"
-            }`}
+                  ? "bg-blue-600/20 text-blue-400"
+                  : "bg-yellow-600/20 text-yellow-400"
+              }`}
           >
             {cohort.status.toUpperCase()}
           </div>
@@ -666,8 +664,8 @@ const MedicalCohorts = () => {
                   cohort.avgRiskScore > 70
                     ? "#EF4444"
                     : cohort.avgRiskScore > 50
-                    ? "#F59E0B"
-                    : "#10B981",
+                      ? "#F59E0B"
+                      : "#10B981",
               }}
             >
               {cohort.avgRiskScore}%
@@ -767,13 +765,12 @@ const MedicalCohorts = () => {
           )}
           {trend === "stable" && <Activity className="w-4 h-4 text-blue-400" />}
           <span
-            className={`font-medium ${
-              trend === "up"
+            className={`font-medium ${trend === "up"
                 ? "text-green-400"
                 : trend === "down"
-                ? "text-red-400"
-                : "text-blue-400"
-            }`}
+                  ? "text-red-400"
+                  : "text-blue-400"
+              }`}
           >
             {change}
           </span>
@@ -839,21 +836,19 @@ const MedicalCohorts = () => {
               <div className="flex items-center gap-2 bg-slate-800/50 rounded-lg p-1">
                 <button
                   onClick={() => setViewMode("grid")}
-                  className={`p-2 rounded-lg transition-colors ${
-                    viewMode === "grid"
+                  className={`p-2 rounded-lg transition-colors ${viewMode === "grid"
                       ? "bg-blue-600 text-white"
                       : "text-slate-400 hover:text-white"
-                  }`}
+                    }`}
                 >
                   <Grid className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setViewMode("list")}
-                  className={`p-2 rounded-lg transition-colors ${
-                    viewMode === "list"
+                  className={`p-2 rounded-lg transition-colors ${viewMode === "list"
                       ? "bg-blue-600 text-white"
                       : "text-slate-400 hover:text-white"
-                  }`}
+                    }`}
                 >
                   <List className="w-4 h-4" />
                 </button>
@@ -1056,11 +1051,10 @@ const MedicalCohorts = () => {
                         <motion.div
                           key={cohort.id}
                           layout
-                          className={`p-4 rounded-xl border transition-all duration-300 cursor-pointer ${
-                            selectedCohort.id === cohort.id
+                          className={`p-4 rounded-xl border transition-all duration-300 cursor-pointer ${selectedCohort.id === cohort.id
                               ? "bg-blue-600/20 border-blue-500/50"
                               : "bg-slate-700/30 border-slate-600/30 hover:border-slate-500/50"
-                          }`}
+                            }`}
                           onClick={() => setSelectedCohort(cohort)}
                         >
                           <div className="flex items-center justify-between">
@@ -1108,8 +1102,8 @@ const MedicalCohorts = () => {
                                       cohort.avgRiskScore > 70
                                         ? "#EF4444"
                                         : cohort.avgRiskScore > 50
-                                        ? "#F59E0B"
-                                        : "#10B981",
+                                          ? "#F59E0B"
+                                          : "#10B981",
                                   }}
                                 >
                                   {cohort.avgRiskScore}%
@@ -1199,8 +1193,8 @@ const MedicalCohorts = () => {
                               selectedCohort.avgRiskScore > 70
                                 ? "#EF4444"
                                 : selectedCohort.avgRiskScore > 50
-                                ? "#F59E0B"
-                                : "#10B981",
+                                  ? "#F59E0B"
+                                  : "#10B981",
                           }}
                         >
                           {selectedCohort.avgRiskScore}%
@@ -1356,10 +1350,13 @@ const MedicalCohorts = () => {
 
                   {/* Action Buttons */}
                   <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-700/30">
-                    <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2 text-sm justify-center">
+                    <a
+                      href={`/patients/${encodeURIComponent("PT-2024-001")}`}
+                      className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2 text-sm justify-center text-center"
+                    >
                       <Eye className="w-4 h-4" />
                       View Details
-                    </button>
+                    </a>
                     <button className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors flex items-center gap-2 text-sm justify-center">
                       <Download className="w-4 h-4" />
                       Export
