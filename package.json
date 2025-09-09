@@ -8,13 +8,17 @@
     "start": "next start",
     "lint": "next lint",
     "train-model": "python modeling/train_evaluate.py",
-    "train-model:conda": "conda run -n welldoc python modeling/train_evaluate.py"
+    "train-model:conda": "conda run -n welldoc python modeling/train_evaluate.py",
+    "deploy:vercel": "vercel --prod",
+    "preview": "yarn build && yarn start"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.0",
     "@react-three/drei": "^10.0.6",
     "@react-three/fiber": "^9.1.2",
     "@studio-freight/lenis": "^1.0.42",
+    "@types/three": "^0.180.0",
+    "clsx": "^2.1.1",
     "framer-motion": "^12.7.4",
     "gsap": "^3.12.7",
     "lucide-react": "^0.501.0",
@@ -24,7 +28,9 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-icons": "^5.5.0",
-    "recharts": "^2.15.3"
+    "recharts": "^2.15.3",
+    "tailwind-merge": "^3.3.1",
+    "three": "^0.159.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

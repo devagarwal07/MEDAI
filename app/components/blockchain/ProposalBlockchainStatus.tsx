@@ -8,10 +8,11 @@ import {
   ExternalLink,
   Loader2,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { DESTINATION_ADDRESS } from "@/app/blockchain/page";
+import Button from "../ui/Button";
+import Badge from "../ui/Badge";
 import Link from "next/link";
+
+const DESTINATION_ADDRESS = "0x742d35Cc6634C0532925a3b8d";
 
 interface ProposalBlockchainStatusProps {
   studentId: string;
@@ -128,7 +129,7 @@ export default function ProposalBlockchainStatus({
 
       <div className="flex justify-between">
         <Badge
-          variant="outline"
+          variant="default"
           className="bg-blue-900/20 text-blue-400 border-blue-800/40"
         >
           {viewingBlockchain ? "Exit Blockchain" : "View on Blockchain"}

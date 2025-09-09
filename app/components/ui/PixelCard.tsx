@@ -240,7 +240,7 @@ export default function PixelCard({
     pixelsRef.current = pxs;
   };
 
-  const doAnimate = (fnName: keyof Pixel) => {
+  const doAnimate = (fnName: "appear" | "disappear" | "shimmer") => {
     animationRef.current = requestAnimationFrame(() => doAnimate(fnName));
     const timeNow = performance.now();
     const timePassed = timeNow - timePreviousRef.current;
@@ -258,7 +258,8 @@ export default function PixelCard({
     for (let i = 0; i < pixelsRef.current.length; i++) {
       const pixel = pixelsRef.current[i];
 
-      pixel[fnName]();
+      const pixelMethod = pixel[fnName] as () => void;
+      pixelMethod();
       if (!pixel.isIdle) {
         allIdle = false;
       }
@@ -268,7 +269,7 @@ export default function PixelCard({
     }
   };
 
-  const handleAnimation = (name: keyof Pixel) => {
+  const handleAnimation = (name: "appear" | "disappear" | "shimmer") => {
     cancelAnimationFrame(animationRef.current);
     animationRef.current = requestAnimationFrame(() => doAnimate(name));
   };
